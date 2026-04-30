@@ -245,6 +245,32 @@ footer {
   transition: border-color var(--transition);
 }
 
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Картки проєктів — каскадна затримка */
+.project-card.reveal:nth-child(1) { transition-delay: 0.05s; }
+.project-card.reveal:nth-child(2) { transition-delay: 0.15s; }
+.project-card.reveal:nth-child(3) { transition-delay: 0.25s; }
+
+/* Вимикаємо анімацію для користувачів, що надають перевагу без руху */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ── Responsive ── */
 
 /* Tablet */
