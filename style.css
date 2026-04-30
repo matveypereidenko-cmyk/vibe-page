@@ -246,12 +246,74 @@ footer {
 }
 
 /* ── Responsive ── */
+
+/* Tablet */
+@media (max-width: 768px) {
+  main {
+    margin: 2rem auto;
+    gap: 1.25rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+/* Mobile */
 @media (max-width: 480px) {
+  header {
+    padding: 1.5rem 1rem;
+  }
+
+  main {
+    margin: 1.25rem auto;
+    padding: 0 0.875rem;
+    gap: 1rem;
+  }
+
   .card {
-    padding: 1.3rem 1.2rem;
+    padding: 1.2rem 1.1rem;
+    border-radius: 10px;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  ul, ol {
+    padding-left: 1.1rem;
+  }
+
+  li {
+    font-size: 0.95rem;
+  }
+
+  /* Примусово одна колонка на вузьких екранах */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 1.1rem 1.1rem;
+    border-radius: 10px;
+  }
+
+  /* Touch-target: мінімум 44px по висоті */
+  #theme-toggle {
+    min-height: 44px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
   }
 
   #days-count {
     font-size: 3rem;
+  }
+
+  .counter-label {
+    font-size: 1.1rem;
+  }
+
+  footer {
+    padding: 1.2rem 1rem;
   }
 }
